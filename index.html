@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Pra você 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+}
+
+/* BOTÃO */
+button {
+    padding: 15px 40px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4b7d;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* CARTA */
+.carta {
+    width: 320px;
+    min-height: 220px;
+    background: #fff;
+    margin: 30px auto;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    transform: scale(0);
+    transition: 0.8s ease;
+    perspective: 1000px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* TAMPA */
+.carta::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff4b7d;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transition: 0.8s;
+    transform-origin: top;
+    z-index: 2;
+}
+
+/* ABRIR CARTA */
+.abrir {
+    transform: scale(1);
+}
+
+.abrir::before {
+    transform: rotateX(-180deg);
+    z-index: 0;
+}
+
+/* TEXTO */
+.texto {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    padding: 25px;
+    font-size: 15px;
+    color: #333;
+    transition: 1s ease;
+}
+
+.mostrarTexto {
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <button onclick="abrirCarta()">Abre isso aqui 💌</button>
+
+    <div id="carta" class="carta">
+        <div id="texto" class="texto">
+            Eu sei que foi do nada… mas eu precisava te falar isso. 💖<br><br>
+            
+            Você é simplesmente linda. Mas não é só isso…<br>
+            é o teu jeito, tua energia, tua presença.<br><br>
+            
+            Tem algo em você que chama atenção de um jeito diferente…<br>
+            algo que não dá pra explicar, só sentir. ✨<br><br>
+            
+            E sinceramente? Você é uma das pessoas mais incríveis que eu já vi.<br><br>
+            
+            Só não esquece disso, tá? 💕
+        </div>
+    </div>
+</div>
+
+<audio id="musica" loop preload="auto">
+    <source src="https://files.catbox.moe/ofvpez.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function abrirCarta() {
+    const carta = document.getElementById("carta");
+    const texto = document.getElementById("texto");
+    const musica = document.getElementById("musica");
+
+    carta.classList.add("abrir");
+
+    setTimeout(() => {
+        texto.classList.add("mostrarTexto");
+    }, 800);
+
+    musica.volume = 0.05;
+    musica.currentTime = 0;
+    musica.play().catch(() => {});
+}
+</script>
+
+</body>
+</html>
